@@ -48,7 +48,11 @@
       const response = await fetch("/api/photos");
       if (!response.ok) throw new Error("Không thể tải album");
       uploaded = await response.json();
-    } catch (error) { console.warn("Không thể tải album", error); }
+    } catch (error) {
+      if (window.MemoryStore) {
+        try { uploaded = await window.MemoryStore.getPhotos(); } catch (_) {}
+      }
+    }
     const memories = uploaded.length ? uploaded : starterPhotos;
     const track = byId("memory-track");
     track.replaceChildren();
@@ -65,7 +69,11 @@
       const response = await fetch("/api/public-content");
       if (!response.ok) throw new Error("Không thể tải nội dung");
       ({ settings } = await response.json());
-    } catch (error) { console.warn("Không thể tải nội dung", error); }
+    } catch (error) {
+      if (window.MemoryStore) {
+        try { settings = await window.MemoryStore.getSettings(); } catch (_) {}
+      }
+    }
     const startDate = settings.startDate ? new Date(`${settings.startDate}T00:00:00`) : null;
     const days = startDate ? Math.max(0, Math.floor((new Date() - startDate) / 86400000)) : 0;
     byId("days-count").textContent = days.toLocaleString("vi-VN");
@@ -86,6 +94,7 @@
     }
     const audio = byId("love-audio");
     if (settings.audioUrl) audio.src = settings.audioUrl;
+    else if (settings.audioBlob) audio.src = URL.createObjectURL(settings.audioBlob);
     await renderMemories();
   }
 

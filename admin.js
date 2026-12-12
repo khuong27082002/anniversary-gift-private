@@ -24,7 +24,13 @@
   }
 
   async function loadSettings() {
-    const settings = await api("/api/admin/settings");
+    let settings;
+    try {
+      settings = await api("/api/admin/settings");
+    } catch (error) {
+      if (window.MemoryStore) settings = await window.MemoryStore.getSettings();
+      else throw error;
+    }
     byId("start-date").value = settings.startDate || "";
     byId("letter").value = settings.letter || "";
     byId("signature").value = settings.signature || "";
@@ -51,7 +57,13 @@
   }
 
   async function renderPhotos() {
-    const photos = await api("/api/photos");
+    let photos;
+    try {
+      photos = await api("/api/photos");
+    } catch (error) {
+      if (window.MemoryStore) photos = await window.MemoryStore.getPhotos();
+      else throw error;
+    }
     const list = byId("photo-list");
     list.replaceChildren();
     if (!photos.length) {
@@ -78,10 +90,12 @@
       remove.innerHTML = '<i class="bi bi-trash3"></i>';
       remove.addEventListener("click", async () => {
         try {
-          await api(`/api/admin/photos/${encodeURIComponent(photo.id)}`, { method: "DELETE" });
+          if (photo.id && photo.url) await api(`/api/admin/photos/${encodeURIComponent(photo.id)}`, { method: "DELETE" });
+          else if (window.MemoryStore) await window.MemoryStore.deletePhoto(photo.id);
           await renderPhotos();
         } catch (error) { toast(error.message); }
       });
+      if (photo.image && !photo.url) image.src = URL.createObjectURL(photo.image);
       row.append(image, caption, remove);
       list.append(row);
     });
@@ -107,11 +121,16 @@
     if (!files.length) return;
     try {
       for (const file of files) {
-        await api("/api/admin/photos", {
-          method: "POST",
-          headers: { "Content-Type": file.type, "X-File-Name": encodeURIComponent(file.name) },
-          body: file
-        });
+        try {
+          await api("/api/admin/photos", {
+            method: "POST",
+            headers: { "Content-Type": file.type, "X-File-Name": encodeURIComponent(file.name) },
+            body: file
+          });
+        } catch (error) {
+          if (!window.MemoryStore) throw error;
+          await window.MemoryStore.addPhoto({ image: file, name: file.name, caption: file.name.replace(/\.[^.]+$/, "") });
+        }
       }
       await renderPhotos();
       toast(`Đã thêm ${files.length} ảnh vào album.`);
@@ -132,19 +151,34 @@
       coverUrl: byId("cover-url").value.trim()
     };
     try {
-      await api("/api/admin/settings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(settings)
-      });
-      if (pendingAudio) {
-        await api("/api/admin/audio", {
+      try {
+        await api("/api/admin/settings", {
           method: "POST",
-          headers: { "Content-Type": pendingAudio.type, "X-File-Name": encodeURIComponent(pendingAudio.name) },
-          body: pendingAudio
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(settings)
         });
+      } catch (error) {
+        if (!window.MemoryStore) throw error;
+        await window.MemoryStore.saveSettings(settings);
+      }
+      if (pendingAudio) {
+        try {
+          await api("/api/admin/audio", {
+            method: "POST",
+            headers: { "Content-Type": pendingAudio.type, "X-File-Name": encodeURIComponent(pendingAudio.name) },
+            body: pendingAudio
+          });
+        } catch (error) {
+          if (!window.MemoryStore) throw error;
+          await window.MemoryStore.saveSettings({ audioBlob: pendingAudio, audioName: pendingAudio.name });
+        }
       } else if (removeSavedAudio) {
-        await api("/api/admin/audio", { method: "DELETE" });
+        try {
+          await api("/api/admin/audio", { method: "DELETE" });
+        } catch (error) {
+          if (!window.MemoryStore) throw error;
+          await window.MemoryStore.saveSettings({ audioBlob: null, audioName: "" });
+        }
       }
       byId("save-status").textContent = "Đã lưu.";
       toast("Đã lưu thay đổi trên máy chủ.");
@@ -161,7 +195,7 @@
 
   byId("logout-button").addEventListener("click", async () => {
     try { await api("/api/admin/logout", { method: "POST" }); } catch {}
-    window.location.replace("/login");
+    window.location.replace("/");
   });
 
   Promise.all([loadSettings(), renderPhotos()]).catch((error) => {
