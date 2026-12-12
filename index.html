@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f1">
+  <title>Quà kỉ niệm cho vợ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="landing-page">
+  <main id="intro" class="intro-screen">
+    <div class="heart-sprinkles" aria-hidden="true"><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span></div>
+    <div class="intro-topline"><span class="tiny-heart">♥</span> CHỈ DÀNH CHO EM <span class="tiny-heart">♥</span></div>
+    <div class="heart-wrap" aria-label="Nút mở món quà kỉ niệm">
+      <button id="open-gift" class="heart-button" type="button" aria-label="Click vào để mở quà">
+        <span class="heart-shape" aria-hidden="true"></span>
+        <span class="heart-label">click<br>vào</span>
+      </button>
+      <span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✦</span>
+    </div>
+    <button id="no-click" class="no-click-button" type="button">không click <span aria-hidden="true">♡</span></button>
+    <p class="intro-note">Một món quà nhỏ, cho người anh thương nhất.</p>
+  </main>
+
+  <main id="gift" class="gift-page d-none">
+    <div class="heart-sprinkles" aria-hidden="true"><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span></div>
+    <header class="gift-header">
+      <a class="brand-mark" href="#top" aria-label="Về đầu trang"><span>♥</span><span>our little story</span></a>
+      <a class="admin-link" href="/admin" aria-label="Đăng nhập quản trị" title="Quản trị"><i class="bi bi-sliders2"></i></a>
+    </header>
+
+    <section id="top" class="love-counter section-shell">
+      <p class="eyebrow"><span></span> TỪ NGÀY MÌNH GẶP NHAU</p>
+      <h1>Thương em được</h1>
+      <div class="counter-line"><span id="days-count">0</span><span class="counter-unit">ngày</span></div>
+      <p id="counter-date" class="muted-copy">và vẫn còn đang đếm...</p>
+    </section>
+
+    <section class="memory-section" aria-label="Những khoảnh khắc của chúng mình">
+      <div class="section-heading section-shell">
+        <div><p class="eyebrow">ALBUM CỦA HAI ĐỨA</p><h2>Những ngày thật xinh</h2></div>
+        <span class="photo-count"><i class="bi bi-camera"></i> <span id="photo-count">0</span> khoảnh khắc</span>
+      </div>
+      <div class="memory-marquee" aria-label="Ảnh kỉ niệm chạy liên tục">
+        <div id="memory-track" class="memory-track"></div>
+      </div>
+    </section>
+
+    <section class="music-section section-shell">
+      <div class="music-copy"><p class="eyebrow">BÀI HÁT CỦA CHÚNG MÌNH</p><h2>Nghe lại nhé?</h2><p id="track-name" class="muted-copy">Một giai điệu dành riêng cho hai ta</p></div>
+      <div class="record-player">
+        <div class="record-arm" aria-hidden="true"></div>
+        <button id="play-music" class="record-disc" type="button" aria-label="Phát nhạc">
+          <img id="record-artwork" class="record-artwork d-none" alt="Ảnh bìa bài hát">
+          <span class="record-groove" aria-hidden="true"></span><span class="record-center"><i class="bi bi-heart-fill"></i></span>
+        </button>
+        <span class="player-hint" id="player-hint">CHẠM ĐỂ PHÁT</span>
+      </div>
+      <audio id="love-audio" preload="metadata"></audio>
+    </section>
+
+    <section class="letter-section section-shell">
+      <div class="letter-copy"><p class="eyebrow">CÓ ĐIỀU ANH MUỐN NÓI</p><h2>Mở thư nhé, em.</h2><p class="muted-copy">Một chút tâm tình anh cất riêng cho em.</p></div>
+      <button id="open-letter" class="envelope-button" type="button" aria-label="Mở lá thư">
+        <span class="envelope-heart">♥</span><span class="envelope-flap"></span><span class="envelope-body"></span>
+        <span class="letter-button-caption">Mở thư <i class="bi bi-arrow-up-right"></i></span>
+      </button>
+    </section>
+
+    <footer class="site-footer"><span>Với tất cả yêu thương</span><span class="footer-heart">♥</span><span>và mãi về sau.</span></footer>
+  </main>
+
+  <div id="letter-modal" class="letter-overlay" aria-hidden="true">
+    <button id="close-letter" class="letter-close" type="button" aria-label="Đóng thư"><i class="bi bi-x-lg"></i></button>
+    <article class="letter-paper" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+      <div class="paper-top"><span>GỬI NGƯỜI ANH THƯƠNG</span><span>♥</span></div>
+      <h2 id="letter-title">Gửi em,</h2>
+      <p id="letter-message" class="letter-message"></p>
+      <p class="letter-signoff">Thương em thật nhiều,<br><span id="letter-signature">Anh</span> <span class="signature-heart">♥</span></p>
+    </article>
+  </div>
+  <div id="toast-message" class="toast-message" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
