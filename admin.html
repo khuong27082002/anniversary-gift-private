@@ -19,7 +19,7 @@
   </header>
   <main class="admin-main">
     <div class="admin-title"><p class="eyebrow">BẢNG ĐIỀU KHIỂN</p><h1>Chỉnh món quà</h1><p class="muted-copy">Mọi thay đổi được lưu trên trình duyệt này.</p></div>
-    <div class="local-notice"><i class="bi bi-shield-lock"></i><span>Ảnh, nhạc và nội dung được lưu trên máy chủ. Chỉ tài khoản quản trị đã đăng nhập mới chỉnh sửa được.</span></div>
+    <div class="local-notice"><i class="bi bi-shield-lock"></i><span>Bản GitHub Pages lưu dữ liệu riêng trong trình duyệt thiết bị này. Người xem trên điện thoại chỉ nhận ảnh đã lưu công khai trên Internet, không nhận ảnh từ máy khác qua IndexedDB.</span></div>
 
     <form id="settings-form" class="admin-form">
       <section class="admin-panel">
@@ -53,9 +53,12 @@
 
       <section class="admin-panel">
         <div class="admin-panel-heading"><span class="admin-icon"><i class="bi bi-images"></i></span><div><h2>Ảnh kỉ niệm</h2><p>Thêm ảnh và chú thích ngắn cho album.</p></div></div>
-        <label class="field-label" for="photo-files">Chọn ảnh</label>
+        <label class="field-label" for="photo-files">Chọn ảnh từ thiết bị</label>
         <input id="photo-files" class="form-control" type="file" accept="image/*" multiple>
-        <p class="file-status">Không giới hạn số lượng ảnh. Có thể chọn nhiều ảnh mỗi lần hoặc thêm tiếp; tối đa 12 MB cho mỗi ảnh.</p>
+        <p class="file-status">Ảnh tải từ thiết bị chỉ hiển thị trên trình duyệt/thiết bị đã chọn. Chọn tối đa 12 MB cho mỗi ảnh.</p>
+        <label class="field-label mt-3" for="photo-url">Hoặc thêm ảnh bằng URL công khai</label>
+        <div class="photo-url-row"><input id="photo-url" class="form-control" type="url" placeholder="https://example.com/anh.jpg"><button id="add-photo-url" class="save-button photo-url-button" type="button"><i class="bi bi-plus-lg"></i> Thêm</button></div>
+        <p class="file-status">URL công khai từ ảnh trực tiếp giúp ảnh hiển thị trên mọi điện thoại.</p>
         <div id="photo-list" class="admin-photo-list"></div>
       </section>
 

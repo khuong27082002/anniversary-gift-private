@@ -32,6 +32,7 @@
     const card = document.createElement("article");
     card.className = "memory-card";
     const image = document.createElement("img");
+    image.decoding = "async";
     image.src = photo.image ? URL.createObjectURL(photo.image) : (photo.url || photo.src);
     image.alt = photo.caption || `Kỉ niệm ${index + 1}`;
     image.loading = "lazy";
@@ -44,14 +45,8 @@
 
   async function renderMemories() {
     let uploaded = [];
-    try {
-      const response = await fetch("/api/photos");
-      if (!response.ok) throw new Error("Không thể tải album");
-      uploaded = await response.json();
-    } catch (error) {
-      if (window.MemoryStore) {
-        try { uploaded = await window.MemoryStore.getPhotos(); } catch (_) {}
-      }
+    if (window.MemoryStore) {
+      try { uploaded = await window.MemoryStore.getPhotos(); } catch (_) {}
     }
     const memories = uploaded.length ? uploaded : starterPhotos;
     const track = byId("memory-track");
@@ -65,14 +60,8 @@
     gift.classList.remove("d-none");
     window.scrollTo(0, 0);
     let settings = {};
-    try {
-      const response = await fetch("/api/public-content");
-      if (!response.ok) throw new Error("Không thể tải nội dung");
-      ({ settings } = await response.json());
-    } catch (error) {
-      if (window.MemoryStore) {
-        try { settings = await window.MemoryStore.getSettings(); } catch (_) {}
-      }
+    if (window.MemoryStore) {
+      try { settings = await window.MemoryStore.getSettings(); } catch (_) {}
     }
     const startDate = settings.startDate ? new Date(`${settings.startDate}T00:00:00`) : null;
     const days = startDate ? Math.max(0, Math.floor((new Date() - startDate) / 86400000)) : 0;
