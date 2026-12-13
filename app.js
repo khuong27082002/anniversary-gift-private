@@ -8,6 +8,8 @@
   const intro = byId("intro");
   const gift = byId("gift");
   let toastTimer;
+  let memoryAnimationId = 0;
+  let memoryPosition = 0;
 
   function toast(message) {
     const element = byId("toast-message");
@@ -43,6 +45,29 @@
     return card;
   }
 
+  function startMemoryLine() {
+    cancelAnimationFrame(memoryAnimationId);
+    const track = byId("memory-track");
+    if (!track.children.length) return;
+
+    const halfWidth = track.scrollWidth / 2;
+    if (!halfWidth) return;
+
+    if (memoryPosition <= -halfWidth) memoryPosition = 0;
+    const speed = window.innerWidth < 700 ? 0.42 : 0.34;
+
+    const move = () => {
+      memoryPosition -= speed;
+      if (memoryPosition <= -halfWidth) memoryPosition = 0;
+      track.style.transform = `translate3d(${memoryPosition}px, 0, 0)`;
+      memoryAnimationId = requestAnimationFrame(move);
+    };
+
+    track.classList.add("is-js-running");
+    track.style.willChange = "transform";
+    memoryAnimationId = requestAnimationFrame(move);
+  }
+
   async function renderMemories() {
     let uploaded = [];
     if (window.MemoryStore) {
@@ -53,6 +78,8 @@
     track.replaceChildren();
     [...memories, ...memories].forEach((photo, index) => track.append(addMemoryCard(photo, index % memories.length)));
     byId("photo-count").textContent = String(memories.length);
+    memoryPosition = 0;
+    requestAnimationFrame(startMemoryLine);
   }
 
   async function loadGift() {

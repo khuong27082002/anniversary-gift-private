@@ -43,6 +43,9 @@ button { font: inherit; }
 @keyframes envelope-bounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-13px); } 70% { transform: translateY(2px); } }
 @media (min-width: 700px) { .gift-header { width: min(100% - 64px, 1040px); height: 74px; margin: auto; padding: 0; }.section-shell { width: min(100% - 64px, 800px); }.love-counter { padding-block: 68px 58px; }.memory-card { width: 265px; height: 320px; }.memory-track { gap: 20px; }.music-section { grid-template-columns: 1fr 190px; padding-block: 65px; }.letter-section { padding-block: 42px 70px; }.intro-note { bottom: 32px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+.memory-track.is-js-running { animation: none !important; }
+.memory-track { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+@supports (-webkit-touch-callout: none) { .memory-marquee { -webkit-overflow-scrolling: touch; }.memory-track.is-js-running { will-change: transform; } }
 
 .intro-screen { background: radial-gradient(ellipse at 50% 42%, #fff 0, #fff7fb 57%, #ffe8f1 100%); }
 .intro-screen::before, .intro-screen::after { border-color: rgba(241, 111, 154, .2); border-style: dashed; }
@@ -95,6 +98,7 @@ button { font: inherit; }
 @keyframes heart-drift { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-9px) rotate(8deg); } }
 .record-artwork { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .cover-preview { width: 88px; height: 88px; margin-top: 10px; border: 3px solid #fff; border-radius: 12px; object-fit: cover; box-shadow: 0 4px 12px rgba(153, 74, 113, .16); }
+.photo-url-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }.photo-url-button { min-height: 42px; padding-inline: 12px; }.photo-url-button i { margin-right: 3px; }
 .record-disc.has-artwork { background: #433742; }
 .record-groove { position: absolute; z-index: 1; inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle at center, transparent 0 14px, rgba(255, 255, 255, .13) 15px 16px); box-shadow: inset 0 0 0 7px rgba(0, 0, 0, .12); pointer-events: none; }
 .record-center { z-index: 2; }
