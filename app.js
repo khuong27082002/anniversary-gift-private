@@ -79,7 +79,8 @@
     [...memories, ...memories].forEach((photo, index) => track.append(addMemoryCard(photo, index % memories.length)));
     byId("photo-count").textContent = String(memories.length);
     memoryPosition = 0;
-    requestAnimationFrame(startMemoryLine);
+    track.classList.add("is-js-running");
+    setTimeout(startMemoryLine, 50);
   }
 
   async function loadGift() {

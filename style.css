@@ -44,6 +44,7 @@ button { font: inherit; }
 @media (min-width: 700px) { .gift-header { width: min(100% - 64px, 1040px); height: 74px; margin: auto; padding: 0; }.section-shell { width: min(100% - 64px, 800px); }.love-counter { padding-block: 68px 58px; }.memory-card { width: 265px; height: 320px; }.memory-track { gap: 20px; }.music-section { grid-template-columns: 1fr 190px; padding-block: 65px; }.letter-section { padding-block: 42px 70px; }.intro-note { bottom: 32px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 .memory-track.is-js-running { animation: none !important; }
+.memory-track { animation: none !important; }
 .memory-track { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 @supports (-webkit-touch-callout: none) { .memory-marquee { -webkit-overflow-scrolling: touch; }.memory-track.is-js-running { will-change: transform; } }
 
